@@ -113,19 +113,51 @@ body {
     background-color: #7655EB;
 }
 
-@media (max-width: 600px) {
+
+@media (max-width: 700px) {
     #header {
-        padding: 18px 5%;
+        padding: 10px 5%;
+    }
+
+    .navbar {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+    }
+
+    .navbar > div:first-child {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .navbar-title {
+        font-size: 21px;
+    }
+
+    .navbar > div:first-child img {
+        width: 40px;
+        height: 40px;
     }
 
     .navbar-links {
-        gap: 16px;
+        gap: 14px;
     }
 
     .navbar-links a {
         font-size: 13px;
     }
+
+    .navbar-auth {
+        gap: 8px;
+    }
+
+    .navbar-login,
+    .navbar-register {
+        padding: 7px 10px;
+        font-size: 12px;
+    }
 }
+
 
 
 
@@ -168,7 +200,7 @@ body {
     font-size: 13px;
 }
 
-@media (max-width: 600px) {
+@media (max-width: 700px) {
     #footer-links {
         gap: 20px;
     }
@@ -225,7 +257,7 @@ body {
     gap: 14px;
 }
 
-@media (max-width: 900px) {
+@media (max-width: 700px) {
     #hero-content {
         max-width: 100%;
     }
@@ -330,24 +362,33 @@ body {
 }
 
 
+
 @media (max-width: 700px) {
     #tech-stack {
-        column-gap: 50px;
+        column-gap: 0;
+        padding: 50px 5%;
     }
 
     #tech-stack h1 {
         margin-bottom: 30px;
+        font-size: 30px;
+    }
+
+    .tech-category {
+        max-width: 100%;
     }
 
     .tech-item img {
-        width: 65px;
-        height: 65px;
+        width: 55px;
+        height: 55px;
     }
 
     .tech-icons {
-        grid-template-columns: repeat(5, 65px);
+        grid-template-columns: repeat(3, minmax(0, 65px));
+        gap: 20px;
     }
 }
+
 
 /* ==============================
     Team
@@ -435,7 +476,7 @@ body {
     line-height: 1.7;
 }
 
-@media (max-width: 600px) {
+@media (max-width: 700px) {
     #team-page {
         padding: 110px 5% 60px;
     }
@@ -524,7 +565,7 @@ body {
     text-decoration: underline;
 }
 
-@media (max-width: 600px) {
+@media (max-width: 700px) {
     #docs-page {
         padding: 110px 5% 60px;
     }
@@ -713,7 +754,7 @@ body {
     text-align: center;
 }
 
-@media (max-width: 500px) {
+@media (max-width: 700px) {
     .auth-card {
         padding: 28px 22px;
     }
