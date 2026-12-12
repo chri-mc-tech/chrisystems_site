@@ -1,20 +1,22 @@
 <!DOCTYPE html>
 <html lang="it">
 
-<?php
-include 'includes/head.php';
-?>
+<?php include 'includes/head.php'; ?>
 
 <body>
 
-<?php
-$page = "gallery";
-include 'includes/header.php';
-?>
+<?php include 'includes/header.php'; ?>
 
-<div class="site">
-  <h1 style="color: #ffffff; padding-top: 200px; padding-bottom: 20px; text-align: center;">Questa pagina è in costruzione</h1>
-</div>
+<main style="
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    min-height: 100vh;">
+  <h1>Pagina in costruzione</h1>
+</main>
+
 <?php include 'includes/footer.php'; ?>
 
 </body>

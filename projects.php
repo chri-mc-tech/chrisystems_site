@@ -1,29 +1,21 @@
 <!DOCTYPE html>
 <html lang="it">
 
-<?php
-include 'includes/head.php';
-?>
+<?php include 'includes/head.php'; ?>
 
 <body>
 
-<?php
-$page = "projects";
-include 'includes/header.php';
-?>
+<?php include 'includes/header.php'; ?>
 
-<div class="site">
-  <div style="display: flex; flex-wrap: wrap; padding-top: 50px; width: 90%; justify-content: center; gap: 30px">
-
-    <div class="box_projects">
-      <h2 style="margin: 0">ChriSystems Launcher</h2>
-      <p>Pagina in costruzione</p>
-    </div>
-
-
-
-  </div>
-</div>
+<main style="
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    min-height: 100vh;">
+  <h1>Pagina in costruzione</h1>
+</main>
 
 <?php include 'includes/footer.php'; ?>
 
