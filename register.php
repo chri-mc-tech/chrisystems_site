@@ -12,7 +12,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $message_type = "error";
   } else {
 
-    $curl = curl_init("http://localhost:443/api/v1/auth/register");
+    $curl = curl_init("http://192.168.1.131/api/v1/auth/register");
 
     $data = json_encode([
             "username" => $_POST["username"],

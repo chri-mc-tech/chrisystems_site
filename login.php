@@ -9,7 +9,7 @@ $message_type = null;
 
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
-  $curl = curl_init("https://api.chrisystems.com:443/api/v1/auth/login");
+  $curl = curl_init("https://api.chrisystems.com/api/v1/auth/login");
 
   $data = json_encode([
     "identifier" => $_POST["identifier"],
