@@ -36,6 +36,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
     if ($status_code == 201) {
       $message_type = "success";
+      $result = "Registrazione effettuata con successo";
     } elseif ($curl_error !== 0 || $status_code == 0) {
       $result = "I server ChriSystems non sono disponibili. Riprova più tardi";
       $message_type = "warn";
