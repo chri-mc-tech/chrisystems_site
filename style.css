@@ -787,3 +787,107 @@ body {
         padding: 28px 22px;
     }
 }
+
+
+
+/* ==============================
+    Admin Logs
+============================== */
+
+#logs-page {
+    padding: 130px 8% 80px;
+    min-height: 100vh;
+}
+
+#logs-page h1 {
+    margin-bottom: 12px;
+}
+
+#logs-page > p {
+    color: #9CA3AF;
+    margin-bottom: 25px;
+}
+
+#logs-list {
+    overflow: hidden;
+    background-color: #1F2937;
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 12px;
+}
+
+.log-entry {
+    display: grid;
+    grid-template-columns: 75px 90px 130px 1fr;
+    align-items: center;
+    gap: 14px;
+
+    padding: 12px 16px;
+
+    font-family: monospace;
+    font-size: 13px;
+
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.log-entry:last-child {
+    border-bottom: none;
+}
+
+.log-entry:nth-child(even) {
+    background-color: rgba(255, 255, 255, 0.025);
+}
+
+.log-time,
+.log-function {
+    color: #9CA3AF;
+}
+
+.log-level {
+    width: fit-content;
+    padding: 4px 8px;
+    border-radius: 5px;
+    font-size: 11px;
+    font-weight: 800;
+    text-align: center;
+}
+
+.log-info {
+    color: #D1D5DB;
+    background-color: rgba(156, 163, 175, 0.15);
+}
+
+.log-success {
+    color: #4ADE80;
+    background-color: rgba(74, 222, 128, 0.12);
+}
+
+.log-warning {
+    color: #FACC15;
+    background-color: rgba(250, 204, 21, 0.12);
+}
+
+.log-error {
+    color: #F87171;
+    background-color: rgba(248, 113, 113, 0.12);
+}
+
+.log-message {
+    color: #F4F4F6;
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 800px) {
+    #logs-page {
+        padding: 130px 5% 60px;
+    }
+
+    .log-entry {
+        grid-template-columns: 65px 80px 1fr;
+        gap: 10px;
+    }
+
+    .log-message {
+        grid-column: 1 / -1;
+        padding-left: 2px;
+    }
+}
