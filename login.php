@@ -25,7 +25,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
   curl_setopt($curl, CURLOPT_POSTFIELDS, $data);
   curl_setopt($curl, CURLOPT_HTTPHEADER, [
           "Content-Type: application/json",
-          "Test-Key: " . $_POST["beta-code"]
+          "Beta-Key: " . $_POST["beta-key"]
   ]);
   curl_setopt($curl, CURLOPT_RETURNTRANSFER, true);
 
@@ -40,7 +40,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     if (!empty($result)) {
       session_regenerate_id(true);
       $_SESSION["token"] = trim($result);
-      $_SESSION["beta_code"] = $_POST["beta-code"];
+      $_SESSION["beta-key"] = $_POST["beta-key"];
 
       header("Location: account.php");
       exit;
@@ -111,8 +111,8 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
       </div>
 
       <div class="form-group">
-        <label for="beta-code">Codice beta</label>
-        <input type="password" id="beta-code" name="beta-code" required>
+        <label for="beta-key">Codice beta</label>
+        <input type="password" id="beta-key" name="beta-key" required>
       </div>
 
       <button type="submit" class="auth-button" id="auth-button">

@@ -18,7 +18,7 @@ $curl = curl_init("https://api.chrisystems.com/api/v1/account/info");
 curl_setopt($curl, CURLOPT_HTTPGET, true);
 curl_setopt($curl, CURLOPT_HTTPHEADER, [
         "Content-Type: application/json",
-        "Test-Key: " . $_SESSION["beta_code"],
+        "Beta-Key: " . $_SESSION["beta-key"],
         "token: " . $_SESSION["token"]
 ]);
 curl_setopt($curl, CURLOPT_RETURNTRANSFER, true);

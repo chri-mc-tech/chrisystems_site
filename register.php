@@ -31,7 +31,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     curl_setopt($curl, CURLOPT_POSTFIELDS, $data);
     curl_setopt($curl, CURLOPT_HTTPHEADER, [
             "Content-Type: application/json",
-            "Test-Key: " . $_POST["beta-code"]
+            "Beta-Key: " . $_POST["beta-key"]
     ]);
     curl_setopt($curl, CURLOPT_RETURNTRANSFER, true);
 
@@ -122,8 +122,8 @@ $reset_form = $status_code == 201;
       </div>
 
       <div class="form-group">
-        <label for="beta-code">Codice beta</label>
-        <input type="password" id="beta-code" name="beta-code" required>
+        <label for="beta-key">Codice beta</label>
+        <input type="password" id="beta-key" name="beta-key" required>
       </div>
 
       <div class="form-legal">
