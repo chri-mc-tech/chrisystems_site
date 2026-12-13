@@ -13,6 +13,24 @@ if (!isset($_SESSION["token"])) {
   exit;
 }
 
+$curl = curl_init("https://api.chrisystems.com/api/v1/account/info");
+
+curl_setopt($curl, CURLOPT_HTTPGET, true);
+curl_setopt($curl, CURLOPT_HTTPHEADER, [
+        "Content-Type: application/json",
+        "Test-Key: " . $_SESSION["beta_code"],
+        "token: " . $_SESSION["token"]
+]);
+curl_setopt($curl, CURLOPT_RETURNTRANSFER, true);
+
+$result = curl_exec($curl);
+$curl_error = curl_errno($curl);
+$status_code = curl_getinfo($curl, CURLINFO_HTTP_CODE);
+
+curl_close($curl);
+
+$data = json_decode($result, true);
+
 ?>
 
 <!DOCTYPE html>
@@ -28,28 +46,14 @@ if (!isset($_SESSION["token"])) {
 
   <div style="height: 100px"></div>
 
+  <h2>Ciao <?php echo $data["username"] ?> </h2>
+
   <a> debug info <br><br> </a>
   <?php
 
 
-  $curl = curl_init("https://api.chrisystems.com/api/v1/account/info");
-
-  curl_setopt($curl, CURLOPT_HTTPGET, true);
-  curl_setopt($curl, CURLOPT_HTTPHEADER, [
-          "Content-Type: application/json",
-          "Test-Key: " . $_SESSION["beta_code"],
-          "token: " . $_SESSION["token"]
-  ]);
-  curl_setopt($curl, CURLOPT_RETURNTRANSFER, true);
-
-  $result = curl_exec($curl);
-  $curl_error = curl_errno($curl);
-  $status_code = curl_getinfo($curl, CURLINFO_HTTP_CODE);
-
-  curl_close($curl);
 
   if ($status_code == 200) {
-    $data = json_decode($result, true);
     foreach ($data as $key => $value) {
       echo $key . ": " . $value . "<br>";
     }

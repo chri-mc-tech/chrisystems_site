@@ -42,8 +42,9 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
       $_SESSION["token"] = trim($result);
       $_SESSION["beta_code"] = $_POST["beta-code"];
 
-      $result = "Accesso effettuato con successo";
-      $message_type = "success";
+      header("Location: account.php");
+      exit;
+
     } else {
       $result = "Il server ha restituito una risposta non valida";
       $message_type = "error";
