@@ -1,5 +1,10 @@
-
 <?php
+
+session_set_cookie_params([
+        "secure" => true,
+        "httponly" => true,
+        "samesite" => "Lax"
+]);
 
 session_start();
 
@@ -35,6 +40,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     if (!empty($result)) {
       session_regenerate_id(true);
       $_SESSION["token"] = trim($result);
+      $_SESSION["beta_code"] = $_POST["beta-code"];
 
       $result = "Accesso effettuato con successo";
       $message_type = "success";
@@ -43,10 +49,24 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
       $message_type = "error";
     }
 
-  } elseif ($curl_error !== 0 || $status_code == 0) {
+  }
+  elseif ($status_code == 400) {
+    $message_type = "error";
+
+    if ($result == "Invalid Identifier") {
+      $result = "Nessun account trovato con le credenziali inserite";
+    }
+  }
+  elseif ($status_code == 401) {
+    $message_type = "error";
+
+    if ($result == "Wrong Credentials") $result = "Credenziali errate";
+  }
+  elseif ($curl_error !== 0 || $status_code == 0) {
     $result = "I server ChriSystems non sono disponibili. Riprova più tardi";
     $message_type = "warn";
-  } else {
+  }
+  else {
     $message_type = "error";
   }
 }

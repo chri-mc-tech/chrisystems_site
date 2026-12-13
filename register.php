@@ -1,5 +1,12 @@
-
 <?php
+
+session_set_cookie_params([
+        "secure" => true,
+        "httponly" => true,
+        "samesite" => "Lax"
+]);
+
+session_start();
 
 $result = null;
 $status_code = null;
@@ -37,10 +44,31 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     if ($status_code == 201) {
       $message_type = "success";
       $result = "Registrazione effettuata con successo";
-    } elseif ($curl_error !== 0 || $status_code == 0) {
+    }
+    elseif ($status_code == 400) {
+      $message_type = "error";
+
+      if ($result == "Invalid Username") {
+        $result = "Username non valido. "
+                . "Lo username deve contenere 3-16 caratteri, "
+                . "utilizzando solo lettere inglesi (A-Z), numeri (0-9) "
+                . "e underscore (_). Deve contenere almeno una lettera "
+                . "e non può iniziare o terminare con _ oppure contenerne due consecutivi";
+      }
+      if ($result == "Invalid Email") $result = "Email non valida. L'email deve avere un formato valido";
+      if ($result == "Invalid Password") $result = "Password non valida";
+      if ($result == "Username Already Used") $result = "Username già utilizzato";
+      if ($result == "Email Already Used") $result = "Email già utilizzata";
+    }
+    elseif ($status_code == 401) {
+      $message_type = "error";
+      if ($result == "Wrong Credentials") $result = "Credenziali errate";
+    }
+    elseif ($curl_error !== 0 || $status_code == 0) {
       $result = "I server ChriSystems non sono disponibili. Riprova più tardi";
       $message_type = "warn";
-    } else {
+    }
+    else {
       $message_type = "error";
     }
   }

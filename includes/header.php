@@ -13,10 +13,28 @@
       <a href="gallery.php">Gallery</a>
     </div>
 
+    <?php
+    if (isset($_SESSION["token"])) { ?>
+      <div class="navbar-auth">
+        <a href="logout.php" class="navbar-login">Logout</a>
+        <a href="account.php" class="navbar-register">Account</a>
+      </div>
+
+
+      <?php
+    }
+    else { ?>
     <div class="navbar-auth">
       <a href="login.php" class="navbar-login">Accedi</a>
       <a href="register.php" class="navbar-register">Registrati</a>
     </div>
+
+    <?php
+    }
+
+
+    ?>
+
 
   </nav>
 </header>
