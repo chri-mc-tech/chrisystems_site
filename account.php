@@ -29,7 +29,7 @@ $status_code = curl_getinfo($curl, CURLINFO_HTTP_CODE);
 
 curl_close($curl);
 
-if ($status_code == 401) {
+if ($status_code != 200) {
   $_SESSION = [];
   session_destroy();
   header("Location: login.php");
@@ -58,14 +58,9 @@ $data = json_decode($result, true);
   <a> debug info <br><br> </a>
   <?php
 
-
-
-  if ($status_code == 200) {
-    foreach ($data as $key => $value) {
-      echo $key . ": " . $value . "<br>";
-    }
+  foreach ($data as $key => $value) {
+    echo $key . ": " . $value . "<br>";
   }
-
 
   ?>
 
