@@ -29,6 +29,13 @@ $status_code = curl_getinfo($curl, CURLINFO_HTTP_CODE);
 
 curl_close($curl);
 
+if ($status_code == 401) {
+  $_SESSION = [];
+  session_destroy();
+  header("Location: login.php");
+  exit;
+}
+
 $data = json_decode($result, true);
 
 ?>
