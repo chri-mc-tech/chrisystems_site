@@ -1,45 +1,25 @@
 <?php
 
-session_set_cookie_params([
-        "secure" => true,
-        "httponly" => true,
-        "samesite" => "Lax"
-]);
-
-session_start();
+include($_SERVER["DOCUMENT_ROOT"] . "/utils/includes.php");
 
 $result = null;
-$status_code = null;
 $message_type = null;
+$status_code = null;
 
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
   if (!isset($_POST["terms"])) {
     $result = "Devi accettare i Termini e condizioni";
     $message_type = "error";
-  } else {
+  }
+  else {
 
-    $curl = curl_init("http://192.168.1.131/api/v1/auth/register");
-
-    $data = json_encode([
-            "username" => $_POST["username"],
-            "email" => $_POST["email"],
-            "password" => $_POST["password"]
-    ]);
-
-    curl_setopt($curl, CURLOPT_POST, true);
-    curl_setopt($curl, CURLOPT_POSTFIELDS, $data);
-    curl_setopt($curl, CURLOPT_HTTPHEADER, [
-            "Content-Type: application/json",
-            "Beta-Key: " . $_POST["beta-key"]
-    ]);
-    curl_setopt($curl, CURLOPT_RETURNTRANSFER, true);
-
-    $result = curl_exec($curl);
-    $curl_error = curl_errno($curl);
-    $status_code = curl_getinfo($curl, CURLINFO_HTTP_CODE);
-
-    curl_close($curl);
+    [$result, $status_code] = api\post_request(
+            "api/v1/auth/register",
+            ["username" => $_POST["username"], "email" => $_POST["email"], "password" => $_POST["password"]],
+            false,
+            ["Beta-Key" => $_POST["beta-key"]]
+    );
 
     if ($status_code == 201) {
       $message_type = "success";
@@ -64,7 +44,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
       $message_type = "error";
       if ($result == "Wrong Credentials") $result = "Credenziali errate";
     }
-    elseif ($curl_error !== 0 || $status_code == 0) {
+    elseif ($status_code == 0) {
       $result = "I server ChriSystems non sono disponibili. Riprova più tardi";
       $message_type = "warn";
     }

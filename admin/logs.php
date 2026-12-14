@@ -1,62 +1,23 @@
-
 <?php
 
-session_set_cookie_params([
-  "secure" => true,
-  "httponly" => true,
-  "samesite" => "Lax"
-]);
-
-session_start();
-
-if (!isset($_SESSION["token"])) {
-  header("Location: ../login.php");
-  exit;
-}
+include($_SERVER["DOCUMENT_ROOT"] . "/utils/includes.php");
 
 $logs = [];
 $error = null;
 
-$curl = curl_init("https://api.chrisystems.com/api/v1/admin/get-logs");
+[$result, $status_code] = api\get_request("api/v1/admin/get-logs", true);
 
-curl_setopt($curl, CURLOPT_HTTPGET, true);
-curl_setopt($curl, CURLOPT_HTTPHEADER, [
-  "Content-Type: application/json",
-  "Beta-Key: " . $_SESSION["beta-key"],
-  "token: " . $_SESSION["token"]
-]);
-curl_setopt($curl, CURLOPT_RETURNTRANSFER, true);
+if ($status_code === 200) {
+    $data = json_decode($result, true);
 
-$result = curl_exec($curl);
-$curl_error = curl_errno($curl);
-$status_code = curl_getinfo($curl, CURLINFO_HTTP_CODE);
+  if (isset($data["logs"]) && is_array($data["logs"])) $logs = $data["logs"];
+  else $error = "Risposta del server non valida";
+}
 
-curl_close($curl);
+elseif ($status_code === 403) $error = "Non hai i permessi necessari per visualizzare i log";
+elseif ($status_code === 0) $error = "I server ChriSystems non sono disponibili";
 
-if ($status_code == 401) {
-  $_SESSION = [];
-  session_destroy();
-  header("Location: ../login.php");
-  exit;
-}
-elseif ($status_code == 403) {
-  $error = "Non hai i permessi necessari per visualizzare i log";
-}
-elseif ($curl_error !== 0 || $status_code == 0) {
-  $error = "I server ChriSystems non sono disponibili";
-}
-elseif ($status_code == 200) {
-  $data = json_decode($result, true);
-
-  if (isset($data["logs"]) && is_array($data["logs"])) {
-    $logs = $data["logs"];
-  } else {
-    $error = "Risposta del server non valida";
-  }
-}
-else {
-  $error = "Errore durante il recupero dei log";
-}
+else $error = "Errore";
 
 ?>
 
@@ -71,7 +32,7 @@ else {
 
 <main id="logs-page">
 
-  <h1>API Logs</h1>
+  <h1>Log API</h1>
 
   <?php if ($error !== null): ?>
 
@@ -83,11 +44,10 @@ else {
 
     <div id="logs-list">
 
-
       <?php foreach ($logs as $log): ?>
 
         <?php
-        preg_match('/^\[(.*?)\] \[(INFO|SUCCESS|WARNING|ERROR)\] \[(.*?)\] (.*)$/', $log, $matches);
+        preg_match('/^\[(.*?)] \[(INFO|SUCCESS|WARNING|ERROR)] \[(.*?)] (.*)$/', $log, $matches);
 
         $time = $matches[1] ?? "";
         $level = $matches[2] ?? "INFO";
@@ -97,21 +57,21 @@ else {
 
         <div class="log-entry">
 
-    <span class="log-time">
-      <?= htmlspecialchars($time, ENT_QUOTES, 'UTF-8') ?>
-    </span>
+          <span class="log-time">
+            <?= htmlspecialchars($time, ENT_QUOTES, 'UTF-8') ?>
+          </span>
 
           <span class="log-level log-<?= strtolower($level) ?>">
-      <?= htmlspecialchars($level, ENT_QUOTES, 'UTF-8') ?>
-    </span>
+            <?= htmlspecialchars($level, ENT_QUOTES, 'UTF-8') ?>
+          </span>
 
           <span class="log-function">
-      <?= htmlspecialchars($function, ENT_QUOTES, 'UTF-8') ?>
-    </span>
+            <?= htmlspecialchars($function, ENT_QUOTES, 'UTF-8') ?>
+          </span>
 
           <span class="log-message">
-      <?= htmlspecialchars($message, ENT_QUOTES, 'UTF-8') ?>
-    </span>
+            <?= htmlspecialchars($message, ENT_QUOTES, 'UTF-8') ?>
+          </span>
 
         </div>
 
@@ -120,7 +80,6 @@ else {
     </div>
 
   <?php endif; ?>
-
 
 </main>
 

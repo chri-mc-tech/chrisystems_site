@@ -1,42 +1,10 @@
 <?php
 
-session_set_cookie_params([
-  "secure" => true,
-  "httponly" => true,
-  "samesite" => "Lax"
-]);
+include($_SERVER["DOCUMENT_ROOT"] . "/utils/includes.php");
 
-session_start();
+[$result, $status_code] = api\get_request("api/v1/account/info", true);
 
-if (!isset($_SESSION["token"])) {
-  header("Location: login.php");
-  exit;
-}
-
-$curl = curl_init("https://api.chrisystems.com/api/v1/account/info");
-
-curl_setopt($curl, CURLOPT_HTTPGET, true);
-curl_setopt($curl, CURLOPT_HTTPHEADER, [
-        "Content-Type: application/json",
-        "Beta-Key: " . $_SESSION["beta-key"],
-        "token: " . $_SESSION["token"]
-]);
-curl_setopt($curl, CURLOPT_RETURNTRANSFER, true);
-
-$result = curl_exec($curl);
-$curl_error = curl_errno($curl);
-$status_code = curl_getinfo($curl, CURLINFO_HTTP_CODE);
-
-curl_close($curl);
-
-if ($status_code != 200) {
-  $_SESSION = [];
-  session_destroy();
-  header("Location: login.php");
-  exit;
-}
-
-$data = json_decode($result, true);
+if ($status_code === 200) $data = json_decode($result, true);
 
 ?>
 
